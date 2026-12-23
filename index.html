@@ -1,577 +1,267 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BUN & BLAZE — Premium Burgers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUN & BLAZE | Premium Burgers</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+:root {
+  --orange: #ff642d;
+  --dark: #171512;
+  --cream: #f8f4ed;
 }
-
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
-  background:#090807;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  overflow-x:hidden;
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--dark);
 }
-
-nav {
-  height:75px;
+header {
+  height:78px;
   padding:0 7%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #ffffff15;
-  background:#090807;
-  position:relative;
-  z-index:5;
+  background:var(--dark);
+  color:white;
 }
-
 .logo {
-  font-size:24px;
-  font-weight:900;
-  letter-spacing:-1px;
+  font-family:'Oswald',sans-serif;
+  font-size:25px;
+  font-weight:700;
 }
-
-.logo span { color:#f68a36; }
-
+.logo span { color:var(--orange); }
+nav { display:flex; gap:28px; }
 nav a {
-  color:#aaa;
+  color:white;
   text-decoration:none;
-  font-size:11px;
-  letter-spacing:2px;
-  margin-left:25px;
-}
-
-.hero {
-  min-height:calc(100vh - 75px);
-  display:grid;
-  grid-template-columns:1fr 1.2fr;
-  align-items:center;
-  padding:35px 7%;
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 75% 50%,#9b431b2c,transparent 45%),
-    radial-gradient(ellipse at 80% 90%,#57220c22,transparent 45%),
-    #090807;
-}
-
-.hero::before {
-  content:"";
-  position:absolute;
-  width:400px;
-  height:400px;
-  right:10%;
-  top:20%;
-  background:#f0783020;
-  filter:blur(100px);
-  border-radius:50%;
-}
-
-.copy {
-  position:relative;
-  z-index:2;
-}
-
-.eyebrow {
-  color:#f68a36;
-  font-size:10px;
-  letter-spacing:5px;
-  font-weight:bold;
-}
-
-h1 {
-  font-size:clamp(50px,7vw,90px);
-  line-height:.94;
-  letter-spacing:-5px;
-  margin:28px 0;
-}
-
-h1 span { color:#f68a36; }
-
-.copy p {
-  max-width:350px;
-  color:#aaa19a;
-  font-size:14px;
-  line-height:1.9;
-}
-
-.cta {
-  display:inline-block;
-  margin-top:32px;
-  padding:17px 25px;
-  background:#f68a36;
-  color:#160b04;
-  text-decoration:none;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:2px;
-  transition:.3s;
-}
-
-.cta:hover {
-  background:#fff;
-  transform:translateY(-4px);
-  box-shadow:0 10px 35px #f68a3650;
-}
-
-.stage {
-  height:570px;
-  width:100%;
-  position:relative;
-  z-index:2;
-}
-
-canvas {
-  width:100%;
-  height:100%;
-  display:block;
-}
-
-.loading {
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  color:#f68a36;
-  font-size:12px;
-  letter-spacing:3px;
-  pointer-events:none;
-}
-
-.error {
-  position:absolute;
-  inset:0;
-  display:none;
-  place-items:center;
-  text-align:center;
-  color:#ffb17c;
   font-size:13px;
-  line-height:2;
-  padding:25px;
 }
-
-.scroll-hint {
-  position:absolute;
-  bottom:25px;
-  left:7%;
-  color:#71675f;
-  font-size:10px;
+nav a:hover { color:var(--orange); }
+.order-btn {
+  background:var(--orange);
+  color:white;
+  padding:12px 20px;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:13px;
+}
+.hero {
+  min-height:570px;
+  padding:90px 9%;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.35)),
+    url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400')
+    center/cover;
+  color:white;
+}
+.hero-content { max-width:550px; }
+.tag {
+  color:var(--orange);
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:800;
+}
+h1 {
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(48px,8vw,82px);
+  line-height:1.05;
+  margin:20px 0;
+}
+h1 span { color:var(--orange); }
+.hero p {
+  color:#ddd;
+  line-height:1.8;
+  max-width:420px;
+  margin-bottom:30px;
+}
+.primary-btn {
+  display:inline-block;
+  background:var(--orange);
+  color:white;
+  text-decoration:none;
+  padding:16px 27px;
+  border-radius:5px;
+  font-weight:800;
+}
+section { padding:85px 8%; }
+.section-heading { text-align:center; margin-bottom:45px; }
+.section-heading small {
+  color:var(--orange);
+  font-weight:800;
   letter-spacing:3px;
 }
-
-.menu {
-  padding:100px 7%;
-  background:#100d0b;
+.section-heading h2 {
+  font-family:'Oswald',sans-serif;
+  font-size:42px;
+  margin-top:10px;
 }
-
-.menu small {
-  color:#f68a36;
-  letter-spacing:4px;
-}
-
-.menu h2 {
-  font-size:48px;
-  margin:18px 0 40px;
-  letter-spacing:-2px;
-}
-
-.cards {
+.menu-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:22px;
+  gap:25px;
 }
-
-.card {
-  background:#1a1511;
-  border:1px solid #ffffff12;
-  padding:28px;
-  border-radius:9px;
-  transition:.3s;
+.food-card {
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 8px 30px #0000000b;
+  transition:.25s;
 }
-
-.card:hover {
-  transform:translateY(-8px);
-  border-color:#f68a3680;
+.food-card:hover { transform:translateY(-7px); }
+.food-card img {
+  width:100%;
+  height:210px;
+  object-fit:cover;
 }
-
-.card h3 {
-  font-size:21px;
-  margin-bottom:12px;
+.food-info { padding:22px; }
+.food-info h3 {
+  font-family:'Oswald',sans-serif;
+  font-size:23px;
 }
-
-.card p {
-  color:#968b81;
-  font-size:13px;
-  line-height:1.8;
-}
-
-.card strong {
-  display:block;
-  margin-top:20px;
-  color:#f68a36;
-}
-
-footer {
-  padding:35px;
-  text-align:center;
+.food-info p {
   color:#777;
-  font-size:11px;
-  letter-spacing:2px;
+  font-size:13px;
+  line-height:1.7;
+  margin:10px 0;
 }
-
+.price {
+  color:var(--orange);
+  font-weight:800;
+  font-size:19px;
+}
+.about {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+}
+.about h2 {
+  font-family:'Oswald',sans-serif;
+  font-size:40px;
+  margin:15px 0;
+}
+.about p {
+  max-width:650px;
+  margin:auto;
+  color:#bbb;
+  line-height:1.9;
+}
+.contact { text-align:center; }
+.contact p { color:#777; margin:15px 0 25px; }
+footer {
+  padding:25px;
+  background:#100f0d;
+  color:#999;
+  text-align:center;
+  font-size:12px;
+}
 @media(max-width:750px) {
-  nav { padding:0 5%; }
-  nav a { margin-left:10px; font-size:9px; }
-
-  .hero {
-    grid-template-columns:1fr;
-    padding:55px 6% 35px;
-    text-align:center;
-  }
-
-  h1 { font-size:62px; }
-  .copy p { margin:auto; }
-  .stage { height:410px; }
-  .scroll-hint { display:none; }
-  .cards { grid-template-columns:1fr; }
-  .menu h2 { font-size:36px; }
+  header { padding:0 5%; height:68px; }
+  nav { gap:12px; }
+  nav a { font-size:11px; }
+  header .order-btn { display:none; }
+  .hero { min-height:520px; padding:65px 7%; }
+  .menu-grid { grid-template-columns:1fr; }
+  section { padding:65px 7%; }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-  <div class="logo">BUN<span>&</span>BLAZE.</div>
-  <div>
-    <a href="#home">HOME</a>
-    <a href="#menu">MENU</a>
-  </div>
-</nav>
+<header>
+  <div class="logo">BUN <span>&</span> BLAZE.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="order-btn" href="#menu">ORDER NOW</a>
+</header>
 
+<main>
 <section class="hero" id="home">
-
-  <div class="copy">
-    <div class="eyebrow">THE ART OF BURGER</div>
-
-    <h1>
-      TASTE<br>
-      THE <span>FIRE.</span>
-    </h1>
-
+  <div class="hero-content">
+    <div class="tag">FRESH. HOT. UNFORGETTABLE.</div>
+    <h1>MORE THAN<br>A <span>BURGER.</span></h1>
     <p>
-      Crafted with passion.
-      Made with premium ingredients.
-      Every bite is an experience.
+      Real ingredients. Bold flavors. Perfectly grilled.
+      Discover a burger experience made for people
+      who love great food.
     </p>
-
-    <a class="cta" href="#menu">
-      DISCOVER OUR MENU →
-    </a>
-  </div>
-
-  <div class="stage" id="stage">
-    <div class="loading" id="loading">
-      LOADING EXPERIENCE...
-    </div>
-    <div class="error" id="error">
-      Could not load burger.glb.<br>
-      Make sure the file is in the same folder as index.html.
-    </div>
-  </div>
-
-  <div class="scroll-hint">
-    ↓ &nbsp; SCROLL TO EXPLORE
-  </div>
-
-</section>
-
-<section class="menu" id="menu">
-  <small>THE COLLECTION</small>
-  <h2>MADE TO CRAVE.</h2>
-
-  <div class="cards">
-    <div class="card">
-      <h3>THE ORIGINAL</h3>
-      <p>Fresh ingredients and our signature sauce.</p>
-      <strong>DISCOVER MORE ↗</strong>
-    </div>
-
-    <div class="card">
-      <h3>DOUBLE FIRE</h3>
-      <p>Double beef, rich flavor and melted cheese.</p>
-      <strong>DISCOVER MORE ↗</strong>
-    </div>
-
-    <div class="card">
-      <h3>CHEESE MASTER</h3>
-      <p>Our special cheese experience.</p>
-      <strong>DISCOVER MORE ↗</strong>
-    </div>
+    <a class="primary-btn" href="#menu">EXPLORE MENU →</a>
   </div>
 </section>
+
+<section id="menu">
+  <div class="section-heading">
+    <small>OUR SPECIALTIES</small>
+    <h2>THE FAVORITES</h2>
+  </div>
+
+  <div class="menu-grid">
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="Classic burger">
+      <div class="food-info">
+        <h3>Classic Blaze</h3>
+        <p>Juicy beef, fresh lettuce, cheese and our signature sauce.</p>
+        <div class="price">EGP 180</div>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700" alt="Double burger">
+      <div class="food-info">
+        <h3>Double Trouble</h3>
+        <p>Two beef patties, double cheese and smoky sauce.</p>
+        <div class="price">EGP 240</div>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=700" alt="Cheese burger">
+      <div class="food-info">
+        <h3>Cheese Bomb</h3>
+        <p>Rich melted cheese, premium beef and toasted buns.</p>
+        <div class="price">EGP 210</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="tag">OUR STORY</div>
+  <h2>MADE WITH PASSION.</h2>
+  <p>
+    At BUN & BLAZE, we believe a great burger starts
+    with great ingredients. Every bite is prepared
+    with care, quality and a passion for flavor.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-heading">
+    <small>LET'S CONNECT</small>
+    <h2>READY FOR A BITE?</h2>
+  </div>
+  <p>This is a demonstration website. Contact details and menu prices are sample content.</p>
+  <a class="primary-btn" href="#home">BACK TO TOP ↑</a>
+</section>
+</main>
 
 <footer>
-  BUN & BLAZE — THE ART OF BURGER.
+  © 2026 BUN & BLAZE. DEMO WEBSITE.
 </footer>
-
-<script type="module">
-
-import * as THREE from
-"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-
-import { GLTFLoader } from
-"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
-
-import { RoomEnvironment } from
-"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
-
-/* SCENE */
-
-const stage = document.getElementById("stage");
-
-const scene = new THREE.Scene();
-
-const camera = new THREE.PerspectiveCamera(
-  35,
-  stage.clientWidth / stage.clientHeight,
-  0.1,
-  100
-);
-
-camera.position.set(0,0,5.2);
-
-/* RENDERER */
-
-const renderer = new THREE.WebGLRenderer({
-  alpha:true,
-  antialias:true,
-  powerPreference:"high-performance"
-});
-
-renderer.setSize(stage.clientWidth,stage.clientHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
-
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.3;
-
-stage.appendChild(renderer.domElement);
-
-/* REALISTIC ENVIRONMENT */
-
-const pmrem = new THREE.PMREMGenerator(renderer);
-
-const environment = new RoomEnvironment();
-
-scene.environment = pmrem.fromScene(environment).texture;
-
-environment.dispose();
-pmrem.dispose();
-
-/* LIGHTING */
-
-scene.add(new THREE.AmbientLight(0xffffff,1.1));
-
-const key = new THREE.DirectionalLight(0xffe0bb,3);
-key.position.set(3,4,5);
-scene.add(key);
-
-const orange = new THREE.PointLight(0xff762b,75,9);
-orange.position.set(-3,1,2);
-scene.add(orange);
-
-const warm = new THREE.PointLight(0xffbd72,45,8);
-warm.position.set(3,-1,-2);
-scene.add(warm);
-
-const rim = new THREE.PointLight(0xffa14c,65,7);
-rim.position.set(0,3,-3);
-scene.add(rim);
-
-/* GROUND GLOW */
-
-const glowTextureCanvas = document.createElement("canvas");
-glowTextureCanvas.width = 128;
-glowTextureCanvas.height = 128;
-
-const ctx = glowTextureCanvas.getContext("2d");
-const gradient = ctx.createRadialGradient(64,64,2,64,64,64);
-
-gradient.addColorStop(0,"rgba(255,116,38,.5)");
-gradient.addColorStop(1,"rgba(255,116,38,0)");
-
-ctx.fillStyle=gradient;
-ctx.fillRect(0,0,128,128);
-
-const glowTexture = new THREE.CanvasTexture(glowTextureCanvas);
-
-const glow = new THREE.Mesh(
-  new THREE.PlaneGeometry(3.7,3.7),
-  new THREE.MeshBasicMaterial({
-    map:glowTexture,
-    transparent:true,
-    depthWrite:false
-  })
-);
-
-glow.rotation.x=-Math.PI/2;
-glow.position.y=-1.3;
-scene.add(glow);
-
-/* MODEL */
-
-let burger = null;
-let targetRotation = 0;
-let mouseX = 0;
-let mouseY = 0;
-
-const loader = new GLTFLoader();
-
-loader.load(
-  "./burger.glb",
-
-  function(gltf) {
-
-    burger = gltf.scene;
-
-    const box = new THREE.Box3().setFromObject(burger);
-    const center = box.getCenter(new THREE.Vector3());
-    const size = box.getSize(new THREE.Vector3());
-
-    burger.position.sub(center);
-
-    const maxDimension = Math.max(size.x,size.y,size.z);
-
-    burger.scale.setScalar(2.65 / maxDimension);
-
-    /* KEEP ORIGINAL TEXTURES, ENHANCE LIGHT RESPONSE */
-
-    burger.traverse(object => {
-      if(object.isMesh) {
-        object.castShadow = true;
-        object.receiveShadow = true;
-
-        if(object.material) {
-          object.material.envMapIntensity = 1.5;
-          object.material.needsUpdate = true;
-        }
-      }
-    });
-
-    scene.add(burger);
-
-    document.getElementById("loading").style.display="none";
-  },
-
-  undefined,
-
-  function(error) {
-    console.error(error);
-    document.getElementById("loading").style.display="none";
-    document.getElementById("error").style.display="grid";
-  }
-);
-
-/* MOUSE CONTROL */
-
-stage.addEventListener("pointermove",event=>{
-
-  if(event.pointerType==="touch") return;
-
-  const rect=stage.getBoundingClientRect();
-
-  mouseX=((event.clientX-rect.left)/rect.width-.5)*.35;
-  mouseY=((event.clientY-rect.top)/rect.height-.5)*.2;
-});
-
-stage.addEventListener("pointerleave",()=>{
-  mouseX=0;
-  mouseY=0;
-});
-
-/* SCROLL CONTROL */
-
-let scrollProgress=0;
-
-window.addEventListener("scroll",()=>{
-
-  const rect=stage.getBoundingClientRect();
-
-  scrollProgress=THREE.MathUtils.clamp(
-    1-rect.bottom/window.innerHeight,
-    0,
-    1
-  );
-
-},{passive:true});
-
-/* ANIMATION */
-
-const clock=new THREE.Clock();
-
-function animate(){
-
-  requestAnimationFrame(animate);
-
-  const time=clock.getElapsedTime();
-
-  if(burger){
-
-    burger.rotation.y +=
-      .005 + scrollProgress*.012;
-
-    burger.rotation.x +=
-      (mouseY-burger.rotation.x)*.025;
-
-    burger.rotation.z +=
-      (mouseX-burger.rotation.z)*.025;
-
-    burger.position.y =
-      Math.sin(time*1.2)*.045 -
-      scrollProgress*.25;
-
-    const scale =
-      1 - scrollProgress*.13;
-
-    burger.scale.setScalar(
-      2.65 /
-      Math.max(
-        new THREE.Box3().setFromObject(burger).getSize(new THREE.Vector3()).length()/2.65,
-        .1
-      )
-    );
-
-    burger.scale.multiplyScalar(scale);
-  }
-
-  glow.material.opacity=.7+Math.sin(time*1.5)*.12;
-
-  renderer.render(scene,camera);
-}
-
-animate();
-
-/* RESIZE */
-
-window.addEventListener("resize",()=>{
-
-  const width=stage.clientWidth;
-  const height=stage.clientHeight;
-
-  camera.aspect=width/height;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(width,height);
-});
-
-</script>
 
 </body>
 </html>
