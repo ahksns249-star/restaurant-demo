@@ -4,82 +4,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BUN & BLAZE 3D</title>
+<title>BUN & BLAZE — Premium Burgers</title>
 
 <style>
-* { box-sizing:border-box; margin:0; }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 body {
-  background:#090d0a;
-  color:white;
+  background:#090807;
+  color:#fff;
   font-family:Arial,sans-serif;
-  min-height:100vh;
   overflow-x:hidden;
 }
 
-header {
+nav {
   height:75px;
   padding:0 7%;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid #ffffff17;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff15;
+  background:#090807;
+  position:relative;
+  z-index:5;
 }
 
 .logo {
-  font-size:23px;
+  font-size:24px;
   font-weight:900;
   letter-spacing:-1px;
 }
 
-.logo span { color:#caff35; }
+.logo span { color:#f68a36; }
 
-header small {
-  color:#a6b29c;
-  letter-spacing:3px;
-  font-size:9px;
+nav a {
+  color:#aaa;
+  text-decoration:none;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-left:25px;
 }
 
 .hero {
-  min-height:650px;
+  min-height:calc(100vh - 75px);
   display:grid;
-  grid-template-columns: .8fr 1.2fr;
+  grid-template-columns:1fr 1.2fr;
   align-items:center;
-  padding:35px 6%;
+  padding:35px 7%;
+  position:relative;
+  overflow:hidden;
   background:
-    radial-gradient(ellipse at 75% 50%,#547d2330,transparent 50%),
-    #090d0a;
+    radial-gradient(ellipse at 75% 50%,#9b431b2c,transparent 45%),
+    radial-gradient(ellipse at 80% 90%,#57220c22,transparent 45%),
+    #090807;
 }
 
-.info { z-index:2; }
+.hero::before {
+  content:"";
+  position:absolute;
+  width:400px;
+  height:400px;
+  right:10%;
+  top:20%;
+  background:#f0783020;
+  filter:blur(100px);
+  border-radius:50%;
+}
 
-.info small {
-  color:#caff35;
-  letter-spacing:4px;
+.copy {
+  position:relative;
+  z-index:2;
+}
+
+.eyebrow {
+  color:#f68a36;
   font-size:10px;
+  letter-spacing:5px;
+  font-weight:bold;
 }
 
 h1 {
-  font-size:clamp(48px,6vw,78px);
-  line-height:.98;
-  margin:25px 0;
+  font-size:clamp(50px,7vw,90px);
+  line-height:.94;
   letter-spacing:-5px;
+  margin:28px 0;
 }
 
-h1 span { color:#caff35; }
+h1 span { color:#f68a36; }
 
-.info p {
-  max-width:330px;
-  color:#999f94;
-  font-size:13px;
+.copy p {
+  max-width:350px;
+  color:#aaa19a;
+  font-size:14px;
   line-height:1.9;
 }
 
+.cta {
+  display:inline-block;
+  margin-top:32px;
+  padding:17px 25px;
+  background:#f68a36;
+  color:#160b04;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.cta:hover {
+  background:#fff;
+  transform:translateY(-4px);
+  box-shadow:0 10px 35px #f68a3650;
+}
+
 .stage {
+  height:570px;
   width:100%;
-  height:580px;
   position:relative;
-  overflow:hidden;
+  z-index:2;
 }
 
 canvas {
@@ -88,484 +134,362 @@ canvas {
   display:block;
 }
 
-.controls {
-  text-align:center;
-  padding:0 15px 40px;
+.loading {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#f68a36;
+  font-size:12px;
+  letter-spacing:3px;
+  pointer-events:none;
 }
 
-.controls button {
-  padding:16px 28px;
-  border:1px solid #caff35;
-  background:#caff35;
-  color:#090d0a;
-  font-weight:900;
-  letter-spacing:2px;
-  border-radius:4px;
-  cursor:pointer;
+.error {
+  position:absolute;
+  inset:0;
+  display:none;
+  place-items:center;
+  text-align:center;
+  color:#ffb17c;
+  font-size:13px;
+  line-height:2;
+  padding:25px;
+}
+
+.scroll-hint {
+  position:absolute;
+  bottom:25px;
+  left:7%;
+  color:#71675f;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.menu {
+  padding:100px 7%;
+  background:#100d0b;
+}
+
+.menu small {
+  color:#f68a36;
+  letter-spacing:4px;
+}
+
+.menu h2 {
+  font-size:48px;
+  margin:18px 0 40px;
+  letter-spacing:-2px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.card {
+  background:#1a1511;
+  border:1px solid #ffffff12;
+  padding:28px;
+  border-radius:9px;
   transition:.3s;
 }
 
-.controls button:hover {
-  background:transparent;
-  color:#caff35;
-  box-shadow:0 0 30px #caff3540;
+.card:hover {
+  transform:translateY(-8px);
+  border-color:#f68a3680;
 }
 
-.controls p {
-  color:#687064;
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:18px;
+.card h3 {
+  font-size:21px;
+  margin-bottom:12px;
 }
 
-.footer {
-  border-top:1px solid #ffffff15;
-  padding:22px;
+.card p {
+  color:#968b81;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.card strong {
+  display:block;
+  margin-top:20px;
+  color:#f68a36;
+}
+
+footer {
+  padding:35px;
   text-align:center;
-  color:#6d7867;
-  font-size:10px;
+  color:#777;
+  font-size:11px;
   letter-spacing:2px;
 }
 
 @media(max-width:750px) {
-  header { height:65px; padding:0 5%; }
+  nav { padding:0 5%; }
+  nav a { margin-left:10px; font-size:9px; }
+
   .hero {
     grid-template-columns:1fr;
+    padding:55px 6% 35px;
     text-align:center;
-    padding:45px 15px 10px;
   }
-  .info p { margin:auto; }
-  .stage { height:460px; }
-  h1 { font-size:56px; }
+
+  h1 { font-size:62px; }
+  .copy p { margin:auto; }
+  .stage { height:410px; }
+  .scroll-hint { display:none; }
+  .cards { grid-template-columns:1fr; }
+  .menu h2 { font-size:36px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<nav>
   <div class="logo">BUN<span>&</span>BLAZE.</div>
-  <small>THE 3D EXPERIENCE</small>
-</header>
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#menu">MENU</a>
+  </div>
+</nav>
 
-<section class="hero">
+<section class="hero" id="home">
 
-  <div class="info">
-    <small>ENGINEERED FOR FLAVOR</small>
+  <div class="copy">
+    <div class="eyebrow">THE ART OF BURGER</div>
 
     <h1>
-      BEYOND<br>
-      <span>THE BUN.</span>
+      TASTE<br>
+      THE <span>FIRE.</span>
     </h1>
 
     <p>
-      Every layer has a purpose.
-      Discover what makes our signature
-      burger different.
+      Crafted with passion.
+      Made with premium ingredients.
+      Every bite is an experience.
     </p>
+
+    <a class="cta" href="#menu">
+      DISCOVER OUR MENU →
+    </a>
   </div>
 
-  <div class="stage" id="stage"></div>
+  <div class="stage" id="stage">
+    <div class="loading" id="loading">
+      LOADING EXPERIENCE...
+    </div>
+    <div class="error" id="error">
+      Could not load burger.glb.<br>
+      Make sure the file is in the same folder as index.html.
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    ↓ &nbsp; SCROLL TO EXPLORE
+  </div>
 
 </section>
 
-<div class="controls">
-  <button id="explodeBtn">REASSEMBLE BURGER</button>
-  <p>EXPLORE EVERY LAYER / INTERACTIVE 3D</p>
-</div>
+<section class="menu" id="menu">
+  <small>THE COLLECTION</small>
+  <h2>MADE TO CRAVE.</h2>
 
-<div class="footer">
-  BUN & BLAZE — BUILT DIFFERENT.
-</div>
+  <div class="cards">
+    <div class="card">
+      <h3>THE ORIGINAL</h3>
+      <p>Fresh ingredients and our signature sauce.</p>
+      <strong>DISCOVER MORE ↗</strong>
+    </div>
+
+    <div class="card">
+      <h3>DOUBLE FIRE</h3>
+      <p>Double beef, rich flavor and melted cheese.</p>
+      <strong>DISCOVER MORE ↗</strong>
+    </div>
+
+    <div class="card">
+      <h3>CHEESE MASTER</h3>
+      <p>Our special cheese experience.</p>
+      <strong>DISCOVER MORE ↗</strong>
+    </div>
+  </div>
+</section>
+
+<footer>
+  BUN & BLAZE — THE ART OF BURGER.
+</footer>
 
 <script type="module">
 
 import * as THREE from
 "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
+import { GLTFLoader } from
+"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
+
+import { RoomEnvironment } from
+"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
+
 /* SCENE */
 
 const stage = document.getElementById("stage");
 
 const scene = new THREE.Scene();
-scene.background = null;
 
 const camera = new THREE.PerspectiveCamera(
-  38,
+  35,
   stage.clientWidth / stage.clientHeight,
   0.1,
   100
 );
 
-camera.position.set(0,0,7.3);
+camera.position.set(0,0,5.2);
 
 /* RENDERER */
 
 const renderer = new THREE.WebGLRenderer({
+  alpha:true,
   antialias:true,
-  alpha:true
+  powerPreference:"high-performance"
 });
 
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(stage.clientWidth,stage.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.3;
 
 stage.appendChild(renderer.domElement);
 
-/* LIGHTS */
-
-scene.add(new THREE.HemisphereLight(0xffffff,0x26351b,2));
-
-const keyLight = new THREE.DirectionalLight(0xffffff,3);
-keyLight.position.set(3,5,5);
-scene.add(keyLight);
-
-const greenLight = new THREE.PointLight(0xcaff35,65,9);
-greenLight.position.set(2,1,2);
-scene.add(greenLight);
-
-const orangeLight = new THREE.PointLight(0xff702e,45,8);
-orangeLight.position.set(-3,-1,2);
-scene.add(orangeLight);
-
-/* BURGER ROOT */
-
-const burger = new THREE.Group();
-scene.add(burger);
-
-const layers = [];
-
-function addLayer(name,y,create) {
-  const group = new THREE.Group();
-  burger.add(group);
-  create(group);
-
-  const layer = {
-    name,
-    group,
-    baseY:y,
-    index:layers.length
-  };
+/* REALISTIC ENVIRONMENT */
 
-  group.position.y=y;
-  layers.push(layer);
-
-  return group;
-}
+const pmrem = new THREE.PMREMGenerator(renderer);
 
-/* MATERIALS */
-
-const bunMaterial = new THREE.MeshStandardMaterial({
-  color:0xd99037,
-  roughness:.75
-});
-
-const bottomMaterial = new THREE.MeshStandardMaterial({
-  color:0xc27b32,
-  roughness:.8
-});
-
-const meatMaterial = new THREE.MeshStandardMaterial({
-  color:0x54251b,
-  roughness:.9
-});
+const environment = new RoomEnvironment();
 
-const cheeseMaterial = new THREE.MeshStandardMaterial({
-  color:0xffd52e,
-  roughness:.38
-});
+scene.environment = pmrem.fromScene(environment).texture;
 
-const lettuceMaterial = new THREE.MeshStandardMaterial({
-  color:0x64ad23,
-  roughness:.7,
-  side:THREE.DoubleSide
-});
+environment.dispose();
+pmrem.dispose();
 
-const tomatoMaterial = new THREE.MeshStandardMaterial({
-  color:0xe62f24,
-  roughness:.5
-});
-
-const onionMaterial = new THREE.MeshStandardMaterial({
-  color:0xe9d9c7,
-  roughness:.4
-});
-
-/* BOTTOM BUN */
+/* LIGHTING */
 
-addLayer("BOTTOM BUN",-1.0,g => {
-  const mesh = new THREE.Mesh(
-    new THREE.SphereGeometry(1.05,64,32),
-    bottomMaterial
-  );
+scene.add(new THREE.AmbientLight(0xffffff,1.1));
 
-  mesh.scale.set(1,.27,1);
-  g.add(mesh);
-});
+const key = new THREE.DirectionalLight(0xffe0bb,3);
+key.position.set(3,4,5);
+scene.add(key);
 
-/* SAUCE */
+const orange = new THREE.PointLight(0xff762b,75,9);
+orange.position.set(-3,1,2);
+scene.add(orange);
 
-addLayer("SIGNATURE SAUCE",-.77,g => {
-  const mesh = new THREE.Mesh(
-    new THREE.TorusGeometry(.91,.075,16,64),
-    new THREE.MeshStandardMaterial({
-      color:0xb63b12,
-      roughness:.4
-    })
-  );
+const warm = new THREE.PointLight(0xffbd72,45,8);
+warm.position.set(3,-1,-2);
+scene.add(warm);
 
-  mesh.rotation.x=Math.PI/2;
-  g.add(mesh);
-});
+const rim = new THREE.PointLight(0xffa14c,65,7);
+rim.position.set(0,3,-3);
+scene.add(rim);
 
-/* BEEF */
+/* GROUND GLOW */
 
-addLayer("BEEF PATTY",-.57,g => {
-  const meat = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.02,1.06,.25,64),
-    meatMaterial
-  );
+const glowTextureCanvas = document.createElement("canvas");
+glowTextureCanvas.width = 128;
+glowTextureCanvas.height = 128;
 
-  g.add(meat);
+const ctx = glowTextureCanvas.getContext("2d");
+const gradient = ctx.createRadialGradient(64,64,2,64,64,64);
 
-  const edge = new THREE.Mesh(
-    new THREE.TorusGeometry(1.02,.055,12,64),
-    new THREE.MeshStandardMaterial({color:0x27120e})
-  );
+gradient.addColorStop(0,"rgba(255,116,38,.5)");
+gradient.addColorStop(1,"rgba(255,116,38,0)");
 
-  edge.rotation.x=Math.PI/2;
-  edge.position.y=.02;
-  g.add(edge);
-});
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,128,128);
 
-/* CHEESE */
+const glowTexture = new THREE.CanvasTexture(glowTextureCanvas);
 
-addLayer("MELTED CHEESE",-.36,g => {
-
-  const shape = new THREE.Shape();
-
-  shape.moveTo(-.9,-.75);
-  shape.lineTo(.75,-.86);
-  shape.lineTo(1,.65);
-  shape.lineTo(-.75,.9);
-  shape.lineTo(-.9,-.75);
-
-  const geo = new THREE.ExtrudeGeometry(shape,{
-    depth:.075,
-    bevelEnabled:true,
-    bevelSegments:2,
-    bevelSize:.035,
-    bevelThickness:.025
-  });
-
-  geo.rotateX(-Math.PI/2);
-  geo.translate(0,-.035,0);
-
-  const mesh = new THREE.Mesh(geo,cheeseMaterial);
-  mesh.rotation.y=.22;
-  g.add(mesh);
-
-});
-
-/* TOMATO */
-
-addLayer("FRESH TOMATO",-.12,g => {
-
-  const positions=[
-    [-.35,0,.12],
-    [.38,0,-.05],
-    [0,0,-.42]
-  ];
-
-  positions.forEach(p => {
-    const slice = new THREE.Mesh(
-      new THREE.CylinderGeometry(.39,.39,.12,48),
-      tomatoMaterial
-    );
-
-    slice.position.set(...p);
-    g.add(slice);
-
-    const center = new THREE.Mesh(
-      new THREE.CylinderGeometry(.12,.12,.125,32),
-      new THREE.MeshStandardMaterial({color:0xf6a04c})
-    );
-
-    center.position.set(p[0],.005,p[2]);
-    g.add(center);
-  });
-
-});
-
-/* LETTUCE */
-
-addLayer("CRISPY LETTUCE",.045,g => {
-
-  const shape = new THREE.Shape();
-
-  const count=72;
-
-  for(let i=0;i<count;i++) {
-    const angle=i/count*Math.PI*2;
-    const radius=1.12+.09*Math.sin(angle*9)+
-      .04*Math.cos(angle*15);
-
-    const x=Math.cos(angle)*radius;
-    const z=Math.sin(angle)*radius;
-
-    if(i===0) shape.moveTo(x,z);
-    else shape.lineTo(x,z);
-  }
-
-  shape.closePath();
-
-  const hole=new THREE.Path();
-  hole.absarc(0,0,.70,0,Math.PI*2,true);
-  shape.holes.push(hole);
-
-  const geo=new THREE.ExtrudeGeometry(shape,{
-    depth:.045,
-    bevelEnabled:false
-  });
-
-  geo.rotateX(-Math.PI/2);
-
-  const mesh=new THREE.Mesh(geo,lettuceMaterial);
-  mesh.rotation.y=.15;
-
-  g.add(mesh);
-});
-
-/* ONION */
-
-addLayer("ONION RINGS",.22,g => {
-
-  const ring1=new THREE.Mesh(
-    new THREE.TorusGeometry(.43,.065,16,64),
-    onionMaterial
-  );
-
-  const ring2=new THREE.Mesh(
-    new THREE.TorusGeometry(.27,.048,16,64),
-    onionMaterial
-  );
-
-  ring1.rotation.x=Math.PI/2;
-  ring2.rotation.x=Math.PI/2;
-
-  ring1.position.x=-.25;
-  ring2.position.x=.3;
-  ring2.position.z=.08;
-
-  g.add(ring1,ring2);
-});
-
-/* TOP BUN */
-
-const topBun=addLayer("TOP BUN",.39,g => {
-
-  const dome=new THREE.Mesh(
-    new THREE.SphereGeometry(
-      1.08,64,40,0,Math.PI*2,0,Math.PI/2
-    ),
-    bunMaterial
-  );
-
-  dome.scale.y=.72;
-  g.add(dome);
-
-  /* SESAME SEEDS */
-
-  const seedMaterial=new THREE.MeshStandardMaterial({
-    color:0xffedba,
-    roughness:.6
-  });
-
-  for(let i=0;i<32;i++) {
-
-    const angle=i*2.39996;
-    const radius=.18+Math.sqrt(i/32)*.78;
-
-    if(radius>.96) continue;
-
-    const y=.72*Math.sqrt(1.08*1.08-radius*radius);
-
-    const seed=new THREE.Mesh(
-      new THREE.SphereGeometry(.027,10,8),
-      seedMaterial
-    );
-
-    seed.scale.set(1.5,.5,.8);
-
-    seed.position.set(
-      Math.cos(angle)*radius,
-      y+.008,
-      Math.sin(angle)*radius
-    );
-
-    seed.rotation.y=angle;
-    g.add(seed);
-  }
-});
-
-/* ORBIT RINGS */
-
-const orbitMaterial=new THREE.MeshBasicMaterial({
-  color:0xcaff35,
-  transparent:true,
-  opacity:.35
-});
-
-const orbit=new THREE.Mesh(
-  new THREE.TorusGeometry(1.85,.009,8,120),
-  orbitMaterial
-);
-
-orbit.rotation.x=Math.PI/2;
-scene.add(orbit);
-
-const orbit2=new THREE.Mesh(
-  new THREE.TorusGeometry(2.05,.006,8,120),
+const glow = new THREE.Mesh(
+  new THREE.PlaneGeometry(3.7,3.7),
   new THREE.MeshBasicMaterial({
-    color:0xffffff,
+    map:glowTexture,
     transparent:true,
-    opacity:.13
+    depthWrite:false
   })
 );
 
-orbit2.rotation.set(.8,.3,.4);
-scene.add(orbit2);
+glow.rotation.x=-Math.PI/2;
+glow.position.y=-1.3;
+scene.add(glow);
 
-/* INTERACTION */
+/* MODEL */
 
-let exploded=true;
-let explosion=1;
+let burger = null;
+let targetRotation = 0;
+let mouseX = 0;
+let mouseY = 0;
 
-const button=document.getElementById("explodeBtn");
+const loader = new GLTFLoader();
 
-button.addEventListener("click",()=>{
+loader.load(
+  "./burger.glb",
 
-  exploded=!exploded;
+  function(gltf) {
 
-  button.textContent=exploded
-    ? "REASSEMBLE BURGER"
-    : "EXPLODE BURGER";
-});
+    burger = gltf.scene;
 
-/* MOUSE ROTATION */
+    const box = new THREE.Box3().setFromObject(burger);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
 
-let mouseX=0;
-let mouseY=0;
+    burger.position.sub(center);
 
-stage.addEventListener("pointermove",e=>{
-  if(e.pointerType==="touch") return;
+    const maxDimension = Math.max(size.x,size.y,size.z);
+
+    burger.scale.setScalar(2.65 / maxDimension);
+
+    /* KEEP ORIGINAL TEXTURES, ENHANCE LIGHT RESPONSE */
+
+    burger.traverse(object => {
+      if(object.isMesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+
+        if(object.material) {
+          object.material.envMapIntensity = 1.5;
+          object.material.needsUpdate = true;
+        }
+      }
+    });
+
+    scene.add(burger);
+
+    document.getElementById("loading").style.display="none";
+  },
+
+  undefined,
+
+  function(error) {
+    console.error(error);
+    document.getElementById("loading").style.display="none";
+    document.getElementById("error").style.display="grid";
+  }
+);
+
+/* MOUSE CONTROL */
+
+stage.addEventListener("pointermove",event=>{
+
+  if(event.pointerType==="touch") return;
 
   const rect=stage.getBoundingClientRect();
 
-  mouseX=((e.clientX-rect.left)/rect.width-.5)*.45;
-  mouseY=((e.clientY-rect.top)/rect.height-.5)*.3;
+  mouseX=((event.clientX-rect.left)/rect.width-.5)*.35;
+  mouseY=((event.clientY-rect.top)/rect.height-.5)*.2;
 });
 
 stage.addEventListener("pointerleave",()=>{
@@ -573,7 +497,23 @@ stage.addEventListener("pointerleave",()=>{
   mouseY=0;
 });
 
-/* ANIMATION LOOP */
+/* SCROLL CONTROL */
+
+let scrollProgress=0;
+
+window.addEventListener("scroll",()=>{
+
+  const rect=stage.getBoundingClientRect();
+
+  scrollProgress=THREE.MathUtils.clamp(
+    1-rect.bottom/window.innerHeight,
+    0,
+    1
+  );
+
+},{passive:true});
+
+/* ANIMATION */
 
 const clock=new THREE.Clock();
 
@@ -582,48 +522,37 @@ function animate(){
   requestAnimationFrame(animate);
 
   const time=clock.getElapsedTime();
-  const delta=clock.getDelta();
 
-  const target=exploded?1:0;
+  if(burger){
 
-  explosion += (target-explosion)*Math.min(delta*2.4,1);
+    burger.rotation.y +=
+      .005 + scrollProgress*.012;
 
-  /* WHOLE BURGER ROTATION */
+    burger.rotation.x +=
+      (mouseY-burger.rotation.x)*.025;
 
-  burger.rotation.y=time*.32;
-  burger.rotation.x=Math.sin(time*.5)*.035+mouseY;
-  burger.rotation.z=-mouseX;
+    burger.rotation.z +=
+      (mouseX-burger.rotation.z)*.025;
 
-  burger.position.y=Math.sin(time*1.2)*.045;
+    burger.position.y =
+      Math.sin(time*1.2)*.045 -
+      scrollProgress*.25;
 
-  /* EACH INGREDIENT */
+    const scale =
+      1 - scrollProgress*.13;
 
-  layers.forEach((item,i)=>{
+    burger.scale.setScalar(
+      2.65 /
+      Math.max(
+        new THREE.Box3().setFromObject(burger).getSize(new THREE.Vector3()).length()/2.65,
+        .1
+      )
+    );
 
-    const separation=(i-3.5)*.34;
+    burger.scale.multiplyScalar(scale);
+  }
 
-    const phase=time*1.2+i*1.1;
-
-    item.group.position.y=
-      item.baseY+
-      separation*explosion+
-      Math.sin(phase)*.025*explosion;
-
-    item.group.position.x=
-      Math.sin(i*1.5)*.13*explosion;
-
-    item.group.position.z=
-      Math.cos(i*1.5)*.13*explosion;
-
-    item.group.rotation.y=
-      Math.sin(time*.7+i)*.10*explosion;
-
-    item.group.rotation.z=
-      Math.sin(i*1.7)*.10*explosion;
-  });
-
-  orbit.rotation.z=time*.22;
-  orbit2.rotation.y=time*.18;
+  glow.material.opacity=.7+Math.sin(time*1.5)*.12;
 
   renderer.render(scene,camera);
 }
@@ -638,12 +567,9 @@ window.addEventListener("resize",()=>{
   const height=stage.clientHeight;
 
   camera.aspect=width/height;
-  camera.position.z=width<600?7.8:7.3;
-
   camera.updateProjectionMatrix();
 
   renderer.setSize(width,height);
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 });
 
 </script>
